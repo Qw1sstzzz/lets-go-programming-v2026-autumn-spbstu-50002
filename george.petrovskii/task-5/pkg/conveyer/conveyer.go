@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"sync"
+	"sync/atomic"
 )
 
 const undefined = "undefined"
@@ -11,6 +12,7 @@ const undefined = "undefined"
 var (
 	ErrChanNotFound = errors.New("chan not found")
 	ErrStopped      = errors.New("conveyer stopped")
+	ErrAlreadyRun   = errors.New("conveyer already started")
 )
 
 type Conveyer struct {
@@ -18,6 +20,7 @@ type Conveyer struct {
 	channels map[string]chan string
 	handlers []func(ctx context.Context) error
 
+	started  atomic.Bool
 	stopping chan struct{}
 	sendMu   sync.RWMutex
 }
@@ -31,6 +34,7 @@ func New(size int) *Conveyer {
 		size:     size,
 		channels: make(map[string]chan string),
 		handlers: nil,
+		started:  atomic.Bool{},
 		stopping: make(chan struct{}),
 		sendMu:   sync.RWMutex{},
 	}
