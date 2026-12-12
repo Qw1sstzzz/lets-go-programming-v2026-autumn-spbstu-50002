@@ -26,6 +26,7 @@ func (c *Conveyer) Run(ctx context.Context) error {
 
 			if err := handler(runCtx); err != nil {
 				errs <- err
+
 				cancel()
 			}
 		}()
