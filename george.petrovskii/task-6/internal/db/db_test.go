@@ -36,6 +36,16 @@ func dbTestCases() []dbTestCase {
 			want: []string{"George", "Polina"},
 		},
 		{
+			name: "single row",
+			rows: newRows().AddRow("George"),
+			want: []string{"George"},
+		},
+		{
+			name: "duplicate names",
+			rows: newRows().AddRow("Polina").AddRow("Polina"),
+			want: []string{"Polina", "Polina"},
+		},
+		{
 			name: "empty result",
 			rows: newRows(),
 		},
@@ -44,6 +54,17 @@ func dbTestCases() []dbTestCase {
 			queryErr: errQuery,
 			wantErr:  errQuery,
 			errText:  "db query",
+		},
+		{
+			name:    "scan error on second row",
+			rows:    newRows().AddRow("George").AddRow(nil),
+			errText: "rows scanning",
+		},
+		{
+			name:    "rows error on second row",
+			rows:    newRows().AddRow("George").AddRow("Polina").RowError(1, errRows),
+			wantErr: errRows,
+			errText: "rows error",
 		},
 		{
 			name:    "scan error",
