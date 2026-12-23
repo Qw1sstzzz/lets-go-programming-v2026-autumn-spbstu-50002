@@ -79,8 +79,6 @@ func TestGetAddresses(t *testing.T) {
 	t.Parallel()
 
 	for _, tc := range wifiTestCases() {
-		tc := tc
-
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 
@@ -104,8 +102,6 @@ func TestGetNames(t *testing.T) {
 	t.Parallel()
 
 	for _, tc := range wifiTestCases() {
-		tc := tc
-
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 
